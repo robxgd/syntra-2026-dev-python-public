@@ -34,9 +34,10 @@ nav li { display: inline-block; margin-right: 1rem; }
 footer { background: #f4f1ea; font-size: 0.9rem; }
 ```
 
-Drie regels, en ze werken. **Je hebt geen enkele class nodig**, want de structuur zegt al wat
-elk blok is. Op een pagina met alleen `div`-elementen had je voor elk blok een class moeten
-verzinnen, en had je die class ook nog moeten onderhouden.
+Drie regels, en ze werken. **De structuur doet het werk**: op deze pagina zegt de html al wat
+elk blok is, dus je schrijft je selectors op de elementen die er staan. Op een pagina met alleen
+`div`-elementen had je voor elk blok een class moeten verzinnen, en had je die class ook nog
+moeten onderhouden.
 
 Dat is de reden dat we vorige week zo veel tijd aan semantiek besteed hebben. Goede html is
 opmaak die zichzelf uitlegt.

@@ -1,9 +1,9 @@
-# Oefening 3: Meten in plaats van gokken
+# Oefening 3: Voorspellen en meten
 
 > ± 20 minuten · individueel · je hebt geen bestanden nodig, alleen een browser
 
-Korte oefening om het box model in je vingers te krijgen. Je gaat voorspellen en dan meten. Wie
-dit kan, verliest vanaf nu geen halve dag meer aan een element dat "niet wil".
+Korte oefening om het box model in je vingers te krijgen. Je gaat voorspellen en dan meten,
+zodat je bij een element dat niet past binnen twee minuten weet waar het aan ligt.
 
 ---
 

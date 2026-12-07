@@ -1,0 +1,10 @@
+/* Startpunt voor oefening 1.
+
+   Deze regel staat er al en blijft staan: elke paragraaf is #444 en 15 pixels.
+   De rest van de stylesheet schrijf je zelf, tot de pagina aan de specificatie
+   voldoet. */
+
+p {
+  color: #444;
+  font-size: 15px;
+}
