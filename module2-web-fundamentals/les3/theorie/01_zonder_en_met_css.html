@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Zonder en met CSS</title>
+  <!-- Zet de regel hieronder in commentaar, herlaad, en de pagina valt terug op wat de
+       browser zelf doet. Dat is het verschil dat CSS maakt. -->
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    .kaart {
+      border: 1px solid #b7c9dd;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #eef3f8;
+    }
+    .kaart h2 { margin: 0 0 8px; font-size: 20px; }
+    .kaart p  { margin: 0; }
+
+    /* #card2{
+      background: #ff0000;
+    } */
+  </style>
+</head>
+<body>
+  <h1>Onze diensten</h1>
+
+  <div class="kaart">
+    <h2>Advies</h2>
+    <p>Een gesprek van een uur over waar je staat en wat de volgende stap is.</p>
+  </div>
+
+  <div class="kaart" id="card2">
+    <h2>Begeleiding</h2>
+    <p>Wekelijks een uur, met een vaste begeleider die je dossier kent.</p>
+  </div>
+</body>
+</html>

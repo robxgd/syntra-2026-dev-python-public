@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Het box model</title>
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    .doos {
+      /* inhoud */
+      width: 200px;
+      height: 80px;
+
+      /* binnenkant: ruimte TUSSEN de inhoud en de rand */
+      padding: 20px;
+
+      /* de rand zelf */
+      border: 10px solid #1a4d7a;
+
+      /* buitenkant: ruimte tussen deze doos en de volgende */
+      margin: 30px;
+
+      background: #cfe0ef;
+    }
+
+    /* Hetzelfde, maar met border-box: dan zit padding en border IN de 200px. */
+    .doos-bb {
+      box-sizing: border-box;
+      width: 200px;
+      height: 80px;
+      padding: 20px;
+      border: 10px solid #7a3b1a;
+      margin: 30px;
+      background: #efe0cf;
+    }
+
+    .meting { font-family: monospace; background: #f4f4f4; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Het box model</h1>
+
+  <p>Beide dozen hieronder hebben <code>width: 200px</code> in de CSS staan. Meet ze op in het
+  Elements-paneel en kijk naar het verschil.</p>
+
+  <div class="doos">content-box<br>width: 200px</div>
+  <div class="doos-bb">border-box<br>width: 200px</div>
+
+  <h2>De maten, echt gemeten</h2>
+  <p class="meting">
+    Bovenste doos, totale breedte: <span id="uit1"></span> px<br>
+    Onderste doos, totale breedte: <span id="uit2"></span> px
+  </p>
+
+  <script>
+    const boven = document.querySelector('.doos');
+    const onder = document.querySelector('.doos-bb');
+    document.getElementById('uit1').textContent = boven.getBoundingClientRect().width;
+    document.getElementById('uit2').textContent = onder.getBoundingClientRect().width;
+  </script>
+
+  <h2>Waarom dit elke beginner een halve dag kost</h2>
+  <p>Je zet <code>width: 200px</code> en de doos wordt 260 pixels breed, want padding en border
+  komen er bovenop. Dat is de standaard in CSS. Met <code>box-sizing: border-box</code> wordt de
+  doos precies 200 pixels, en zit de rest erin.</p>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Waar zet je CSS</title>
+
+  <!-- 1. Extern bestand: dit is wat je bijna altijd gebruikt. -->
+  <link rel="stylesheet" href="basis.css">
+
+  <!-- 2. In de head, in een style-blok: voor deze ene pagina. -->
+  <style>
+    h1 { color: #1a4d7a; }
+
+    /* Deze regel wint van dezelfde regel in basis.css, want een style-blok in de
+       pagina komt later in de cascade dan een extern bestand. */
+    .merk { color: #b34; }
+  </style>
+</head>
+<body>
+  <h1>Waar zet je CSS</h1>
+
+  <p>Deze titel is blauw door het style-blok hierboven.</p>
+
+  <p>En dit stukje is <span class="merk">rood</span>, en dat wint van dezelfde regel in
+  <code>basis.css</code>.</p>
+
+  <!-- 3. Inline, op het element zelf: het sterkst, en bijna altijd een slecht idee. -->
+  <p style="color: green;">Deze regel is groen door een <code>style</code>-attribuut. Het werkt,
+  en het is de reden waarom je later niets meer terugvindt in je stylesheet.</p>
+
+  <p>Open het Elements-paneel en klik op de groene regel. Rechts zie je alle regels die op dat
+  element van toepassing zijn, en welke er doorgestreept wordt. Dat is de cascade, en dat is
+  het paneel waar je vanaf nu in werkt.</p>
+</body>
+</html>

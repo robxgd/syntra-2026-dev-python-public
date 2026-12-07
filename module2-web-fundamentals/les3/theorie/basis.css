@@ -1,0 +1,21 @@
+/* Basisopmaak voor de demo's. */
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  margin: 24px;
+  max-width: 60rem;
+  color: #222;
+}
+
+p{
+  color: blue;
+}
+
+h1, h2 { line-height: 1.25; }
+
+code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+
+.blok { background: #eef3f8; }
+
+.merk { color: #ffff00; }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Specificiteit</title>
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    /* Alle vier deze regels richten zich op hetzelfde element. Welke wint? */
+
+    p { color: #555; }                          /* 1 element  */
+    .tekst { color: #1a7a4d; }                  /* 1 class    */
+    #bijzonder { color: #b34; }                 /* 1 id       */
+    p.tekst { color: #7a3b1a; }                 /* 1 element + 1 class */
+
+    /* En dan nog inline, dat wint van alles behalve !important. */
+  </style>
+</head>
+<body>
+  <h1>Welke regel wint?</h1>
+
+  <p class="tekst" id="bijzonder">Deze paragraaf heeft een element-selector, een class-selector,
+  een combinatie van beide, en een id. Voorspel de kleur voor je kijkt.</p>
+
+  <p class="tekst">Deze heeft geen id. Voorspel opnieuw.</p>
+
+  <p>Deze heeft alleen een element-selector.</p>
+
+  <h2>De volgorde, van zwak naar sterk</h2>
+  <ol>
+    <li>element (<code>p</code>)</li>
+    <li>class (<code>.tekst</code>)</li>
+    <li>element + class (<code>p.tekst</code>)</li>
+    <li>id (<code>#bijzonder</code>)</li>
+    <li>inline <code>style</code>-attribuut</li>
+    <li><code>!important</code></li>
+  </ol>
+
+  <p>Open het Elements-paneel, klik de eerste paragraaf aan, en kijk rechts: je ziet alle vier
+  de regels staan, met de verliezers doorgestreept. In dat paneel lees je af welke regel een
+  eigenschap levert.</p>
+
+  <h2>De les</h2>
+  <p>Als je een regel moet overschrijven met een sterkere selector, is je stylesheet te rommelig
+  geworden. <code>!important</code> wijst bijna altijd op een probleem met je selectors, en dat
+  probleem zit in de regel die je probeert te overschrijven.</p>
+</body>
+</html>
