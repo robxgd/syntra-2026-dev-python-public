@@ -1,0 +1,58 @@
+/* Deze stylesheet heeft zes fouten. De pagina ziet er niet uit zoals bedoeld.
+   Elk commentaarblok hieronder zegt WAT het effect moet zijn. Jij zorgt dat het klopt.
+
+   Werk in deze volgorde: herlaad na elke fix in de browser, en gebruik het
+   Elements-paneel om te zien welke regel wint en welke doorgestreept wordt. */
+
+body {
+  font-family: Georgia, serif;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 1rem;
+}
+
+/* FOUT 1: de titel moet donkerblauw zijn, hij is nu zwart. */
+h1 {
+  color #1a4d7a;
+}
+
+/* FOUT 2: deze alinea moet een gele achtergrond hebben, hij heeft er geen. */
+.intro {
+  backgroud: #fff4cc;
+  padding: 12px;
+}
+
+/* FOUT 3: de kaarten moeten SAMEN 300 pixels breed zijn, dus inclusief de rand en
+   inclusief 16 pixels ruimte binnenin. Nu zijn ze 302 breed en plakt de tekst tegen
+   de rand. Er zijn twee dingen nodig om dit kloppend te krijgen. */
+.kaart {
+  width: 300px;
+  border: 1px solid #ccc;
+  background: #f8f8f8;
+}
+
+/* FOUT 4: de lijst met links moet naast elkaar staan, niet onder elkaar.
+   De opmaak hieronder doet niets, want de selector klopt niet met de html. */
+ul.link li {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+/* FOUT 5: de afbeelding moet nooit breder worden dan zijn vak. Nu loopt hij
+   buiten de kaart uit op een smal scherm. */
+.kaart img {
+  width: 400px;
+}
+
+/* FOUT 6: de voettekst moet kleiner en grijzer zijn. Dat lukt niet, want er staat
+   een sterkere selector op die hem tegenhoudt. Zoek uit welke. */
+footer p {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+main footer p {
+  font-size: 1rem;
+  color: #000;
+}

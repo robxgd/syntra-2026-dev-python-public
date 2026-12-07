@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inschrijven voor de kookworkshop</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      margin: 0 auto;
+      padding: 16px;
+      max-width: 36rem;
+      color: #222;
+    }
+
+    form { margin-top: 24px; }
+
+    label { display: block; margin-top: 20px; font-weight: 600; }
+
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      font: inherit;
+      border: 1px solid #999;
+      border-radius: 3px;
+    }
+
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #b34;
+      outline-offset: 2px;
+    }
+
+    .hint { font-size: 0.9rem; color: #555; margin: 4px 0 0; font-weight: 400; }
+    .fout { font-size: 0.9rem; color: #b34; margin: 4px 0 0; display: none; font-weight: 400; }
+    .veld-fout input, .veld-fout select { border: 2px solid #b34; background: #fdf2f1; }
+    .veld-fout .fout { display: block; }
+
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      padding: 12px 16px;
+      margin-top: 24px;
+    }
+
+    legend { font-weight: 600; padding: 0 6px; }
+
+    .keuze { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .keuze label { margin: 0; font-weight: 400; }
+    .keuze input { width: auto; margin: 0; }
+
+    button {
+      margin-top: 28px;
+      padding: 12px 24px;
+      font: inherit;
+      background: #1a4d7a;
+      color: white;
+      border: 0;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    button:focus-visible { outline: 3px solid #b34; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <h1>Inschrijven voor de kookworkshop</h1>
+  <p>Eén avond, vier uur, en je gaat naar huis met je eigen zuurdesem. Maximum twaalf personen.</p>
+
+  <form id="inschrijving" novalidate>
+    <div id="w-naam">
+      <label for="naam">Naam</label>
+      <input type="text" id="naam" name="naam" required autocomplete="name"
+             aria-describedby="naam-fout">
+      <p class="fout" id="naam-fout" role="alert"></p>
+    </div>
+
+    <div id="w-email">
+      <label for="email">E-mailadres</label>
+      <input type="email" id="email" name="email" required autocomplete="email"
+             aria-describedby="email-hint email-fout">
+      <p class="hint" id="email-hint">Hier sturen we de bevestiging naartoe.</p>
+      <p class="fout" id="email-fout" role="alert"></p>
+    </div>
+
+    <!-- De rest vul jij in. Zie de oefening. -->
+  </form>
+</body>
+</html>

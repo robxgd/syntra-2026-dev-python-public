@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Klantportaal</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 24px auto; padding: 0 16px; }
+    input, button { font: inherit; padding: 8px; margin: 4px 0; }
+    #reacties p { border-bottom: 1px solid #eee; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Klantportaal</h1>
+
+  <h2>Een reactie plaatsen</h2>
+  <form id="form">
+    <label for="naam">Je naam</label>
+    <input type="text" id="naam" name="naam">
+    <label for="tekst">Je reactie</label>
+    <input type="text" id="tekst" name="tekst" style="width: 100%;">
+    <button type="submit">Plaats</button>
+  </form>
+
+  <h2>Reacties</h2>
+  <div id="reacties"></div>
+
+  <h2>Je bestelling</h2>
+  <p>Prijs per stuk: <span id="prijs">25</span> euro</p>
+  <label for="aantal">Aantal</label>
+  <input type="number" id="aantal" name="aantal" value="1" min="1">
+  <p>Totaal: <strong id="totaal">25</strong> euro</p>
+  <button id="bestel">Bestel</button>
+
+  <script>
+    // ---------------------------------------------------------------- reacties
+    const form = document.getElementById('form');
+    const reacties = document.getElementById('reacties');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const naam = document.getElementById('naam').value;
+      const tekst = document.getElementById('tekst').value;
+
+      const p = document.createElement('p');
+      // FOUT 1: innerHTML met invoer van de gebruiker
+      p.innerHTML = '<strong>' + naam + '</strong>: ' + tekst;
+      reacties.appendChild(p);
+
+      form.reset();
+    });
+
+    // ---------------------------------------------------------------- bestelling
+    const prijs = 25;
+
+    function herbereken() {
+      const aantal = Number(document.getElementById('aantal').value);
+      document.getElementById('totaal').textContent = prijs * aantal;
+    }
+
+    document.getElementById('aantal').addEventListener('input', herbereken);
+
+    document.getElementById('bestel').addEventListener('click', () => {
+      const aantal = Number(document.getElementById('aantal').value);
+      const totaal = prijs * aantal;
+
+      // FOUT 2: de client berekent de prijs en stuurt hem mee
+      fetch('/api/bestel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product: 'stoel', aantal: aantal, totaal: totaal })
+      });
+    });
+
+    // ---------------------------------------------------------------- admin
+    const API_SLEUTEL = 'sk_live_VOORBEELD_GEEN_ECHTE_SLEUTEL';   // FOUT 3
+
+    async function verwijderAlleKlanten() {
+      // FOUT 4: de check staat in de browser
+      if (!localStorage.getItem('isBeheerder')) {
+        alert('Geen toegang');
+        return;
+      }
+      await fetch('/api/klanten', {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + API_SLEUTEL }
+      });
+    }
+
+    // FOUT 5: de knop is verborgen, niet beveiligd
+    window.verwijderAlleKlanten = verwijderAlleKlanten;
+  </script>
+
+  <button hidden onclick="verwijderAlleKlanten()">Verwijder alle klanten</button>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Kapotte stylesheet</title>
+  <link rel="stylesheet" href="kapot.css">
+</head>
+<body>
+  <h1>Wat er mis is met deze pagina</h1>
+
+  <p class="intro">Deze inleiding zou een gele achtergrond moeten hebben. Zes dingen op deze
+  pagina kloppen niet, en alle zes staan in de stylesheet.</p>
+
+  <section class="kaarten">
+    <article class="kaart">
+      <h2>Eerste kaart</h2>
+      <p>Een kaart met een titel en een stukje tekst. De breedte en de ruimte binnenin kloppen
+      niet.</p>
+    </article>
+
+    <article class="kaart">
+      <h2>Tweede kaart</h2>
+      <p>Dezelfde kaart, zodat je kan zien dat de fout in de stylesheet zit en niet in de html.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Links</h2>
+    <ul class="links">
+      <li><a href="#een">Eerste link</a></li>
+      <li><a href="#twee">Tweede link</a></li>
+      <li><a href="#drie">Derde link</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Een afbeelding in een kaart</h2>
+    <article class="kaart">
+      <img src="img/brood.svg" alt="Drie broden op een plank">
+      <p>Maak je venster smal en kijk wat er met de afbeelding gebeurt.</p>
+    </article>
+  </section>
+
+  <main>
+    <footer>
+      <p>Deze voettekst staat per ongeluk binnen de main, en daarom is hij zwart in plaats van
+      grijs. Dat is fout nummer zes.</p>
+    </footer>
+  </main>
+</body>
+</html>

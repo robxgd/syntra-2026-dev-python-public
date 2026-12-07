@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Werf: niet responsief</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      color: #222;
+    }
+
+    header {
+      background: #1a4d7a;
+      color: white;
+      padding: 16px 32px;
+      /* Deze pagina is gebouwd voor een breed scherm en nergens anders voor. */
+      width: 1100px;
+      margin: 0 auto;
+    }
+
+    header nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    header nav li {
+      display: inline-block;
+      margin-right: 24px;
+    }
+
+    header nav a { color: white; text-decoration: none; }
+
+    main {
+      width: 1100px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .kaarten {
+      /* De blokken staan naast elkaar, en dat is het enige wat er geregeld is. */
+      width: 1100px;
+    }
+
+    .kaart {
+      display: inline-block;
+      vertical-align: top;
+      width: 340px;
+      margin-right: 24px;
+      border: 1px solid #ccc;
+      padding: 16px;
+      background: #f8f8f8;
+    }
+
+    .kaart img { width: 400px; }
+
+    footer {
+      background: #eee;
+      padding: 16px 32px;
+      width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Er is één media query, en hij is fout. Zoek uit waarom. */
+    @media (max-width: 900px) {
+      .kaart { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bakkerij Van Loo</h1>
+    <nav>
+      <ul>
+        <li><a href="#assortiment">Assortiment</a></li>
+        <li><a href="#over">Over ons</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Wat we bakken</h2>
+    <p>Alles wat hier staat is op een breed scherm te lezen. Op een telefoon moet je
+    horizontaal scrollen, en dat is de fout die je gaat oplossen.</p>
+
+    <div class="kaarten">
+      <article class="kaart">
+        <h3>Zuurdesem</h3>
+        <p>Elke ochtend om vier uur begint het deeg.</p>
+        <img src="img/brood.svg" alt="Drie broden op een plank">
+      </article>
+      <article class="kaart">
+        <h3>Volkoren</h3>
+        <p>Met de volle graankorrel, en dus met meer vezels.</p>
+        <img src="img/brood.svg" alt="Drie broden op een plank">
+      </article>
+      <article class="kaart">
+        <h3>Notenbrood</h3>
+        <p>Enkel op zaterdag, met hazelnoot uit de streek.</p>
+        <img src="img/brood.svg" alt="Drie broden op een plank">
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>Bakkerij Van Loo, Kerkstraat 1. Open van dinsdag tot zaterdag, 7u tot 18u.</p>
+  </footer>
+</body>
+</html>

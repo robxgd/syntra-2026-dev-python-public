@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Inschrijfformulier</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; max-width: 40rem; }
+    input, select, textarea { display: block; width: 100%; padding: 8px; margin: 4px 0 12px; }
+    label { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Schrijf je in voor de avondcursus</h1>
+
+  <form action="#" method="post">
+    <input type="text" placeholder="Voornaam" name="voornaam">
+
+    <input type="text" placeholder="Achternaam" name="achternaam">
+
+    <label>E-mailadres</label>
+    <input type="text" name="email">
+
+    <label for="tel">Telefoonnummer (verplicht)</label>
+    <input type="text" id="telefnr" name="telefoon">
+
+    <label for="adres">Straat en huisnummer</label>
+    <input type="text" id="adres" name="adres">
+
+    <label for="postcode">Postcode</label>
+    <input type="text" id="postcode" name="postcode">
+
+    <label for="gemeente">Gemeente</label>
+    <input type="text" id="gemeente" name="gemeente">
+
+    <label for="geb">Geboortedatum</label>
+    <input type="text" id="geb" name="geboortedatum">
+
+    <label for="rijks">Rijksregisternummer</label>
+    <input type="text" id="rijks" name="rijksregisternummer">
+
+    <label for="dieet">Dieetwensen</label>
+    <select id="dieet" name="dieet">
+      <option value="">Kies een optie</option>
+      <option value="geen">Geen</option>
+      <option value="veg">Vegetarisch</option>
+    </select>
+
+    <label for="opm">Opmerkingen</label>
+    <textarea id="opm" name="opmerkingen" rows="3"></textarea>
+
+    <p>
+      <input type="checkbox" id="voorw" name="voorwaarden">
+      <label for="voorw">Ik ga akkoord met de algemene voorwaarden.</label>
+    </p>
+
+    <button type="submit">OK</button>
+  </form>
+</body>
+</html>
