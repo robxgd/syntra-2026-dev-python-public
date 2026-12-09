@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Zonder viewport-meta</title>
+  <!-- Deze regel ontbreekt met opzet: <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    .kaarten { display: flex; flex-wrap: wrap; gap: 12px; }
+    .kaart { flex: 1 1 100%; border: 1px solid #8fb3cf; background: #cfe0ef; padding: 12px; }
+    @media (min-width: 600px) { .kaart { flex: 1 1 calc(50% - 12px); } }
+  </style>
+</head>
+<body>
+  <h1>Zonder viewport-meta</h1>
+  <p>Op een telefoon ziet deze pagina eruit als een verkleinde desktop. De media query werkt
+  niet zoals je verwacht, want de telefoon doet alsof hij 980 pixels breed is.</p>
+  <div class="kaarten">
+    <article class="kaart"><h2>Een</h2><p>Eerste kaart.</p></article>
+    <article class="kaart"><h2>Twee</h2><p>Tweede kaart.</p></article>
+  </div>
+</body>
+</html>

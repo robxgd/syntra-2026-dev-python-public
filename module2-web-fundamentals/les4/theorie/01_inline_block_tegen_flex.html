@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>inline-block tegenover flex</title>
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    .rij { border: 2px dashed #999; padding: 8px; margin-bottom: 40px; }
+
+    /* De oude manier: inline-block. Let op de ruimte tussen de blokken, die komt
+       van de witruimte in de html en is bijna niet weg te krijgen. */
+    .rij-inline > div {
+      display: inline-block;
+      width: 33%;
+      vertical-align: top;
+    }
+
+    /* De nieuwe manier: flex. Geen witruimte-probleem, en de blokken zijn even hoog. */
+    .rij-flex { 
+      display: flex; 
+      gap: 12px; 
+    }
+    .rij-flex > div { 
+      flex-grow: 1; 
+    }
+  
+
+    /* Verticale uitlijning: met flex is dat één eigenschap. */
+    .rij-midden { 
+      display: flex; 
+      gap: 12px; 
+      align-items: center; 
+      height: 140px; }
+    .rij-midden > div { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>Twee manieren om blokken naast elkaar te zetten</h1>
+
+  <h2>1. inline-block</h2>
+  <p>Drie blokken van 30 procent. Kijk naar de ruimte tussen de tweede en de derde, en naar
+  de hoogte: het tweede blok is hoger, en de andere twee rekken niet mee.</p>
+  <div class="rij rij-inline">
+    <div class="blok">Een</div>
+    <div class="blok blok-rood">Twee<br>met een<br>extra regel</div>
+    <div class="blok">Drie</div>
+  </div>
+
+  <h2>2. flex</h2>
+  <p>Dezelfde drie blokken, met <code>display: flex</code> en <code>gap</code>. Het verschil in
+  hoogte is weg: flex rekt de blokken standaard mee.</p>
+  <div class="rij rij-flex">
+    <div class="blok">Een</div>
+    <div class="blok blok-rood">Twee<br>met een<br>extra regel</div>
+    <div class="blok">Drie</div>
+  </div>
+
+  <h2>3. verticaal centreren</h2>
+  <p>Tien jaar lang was dit moeilijk. Met flex is het één regel.</p>
+  <div class="rij rij-midden">
+    <div class="blok">Een</div>
+    <div class="blok blok-rood">Twee</div>
+    <div class="blok">Drie</div></div>
+</body>
+</html>

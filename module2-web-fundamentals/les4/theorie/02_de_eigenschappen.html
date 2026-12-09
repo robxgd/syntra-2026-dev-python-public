@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>De flex-eigenschappen</title>
+    <link rel="stylesheet" href="basis.css" />
+    <style>
+      .rij {
+        display: flex;
+        gap: 8px;
+        border: 2px dashed #999;
+        padding: 8px;
+        margin-bottom: 28px;
+      }
+
+      /* justify-content: waar komen ze langs de hoofdrichting te staan */
+      .jc-start {
+        justify-content: flex-start;
+      }
+      .jc-center {
+        justify-content: center;
+      }
+      .jc-between {
+        justify-content: space-between;
+      }
+      .jc-around {
+        justify-content: space-around;
+      }
+
+      /* align-items: waar komen ze dwarS op de hoofdrichting */
+      .ai-stretch {
+        align-items: stretch;
+        height: 90px;
+      }
+      .ai-center {
+        align-items: center;
+        height: 90px;
+      }
+      .ai-end {
+        align-items: flex-end;
+        height: 90px;
+      }
+
+      /* flex: hoeveel ruimte krijgt elk blok.
+       Let op: flex: 1 betekent flex-grow 1, flex-shrink 1, flex-basis 0. Zonder die
+       basis van 0 verdeelt de browser de EXTRA ruimte, en klopt de verhouding niet. */
+      .groei-1 > div {
+        flex: 1;
+      }
+      .groei-2 > div {
+        flex: 1;
+      }
+      .groei-2 > div:nth-child(2) {
+        flex: 2;
+      }
+
+      /* wrap: wat er gebeurt als het niet past */
+      .wrap {
+        flex-wrap: wrap;
+      }
+      .nowrap {
+        flex-wrap: nowrap;
+      }
+
+      .breed {
+        min-width: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>De vijf eigenschappen die je nodig hebt</h1>
+
+    <h2>justify-content: langs de rij</h2>
+    <p><code>flex-start</code>:</p>
+    <div class="rij jc-start">
+      <div class="blok">Een</div>
+      <div class="blok">Twee</div>
+      <div class="blok">Drie</div>
+    </div>
+
+    <p><code>center</code>:</p>
+    <div class="rij jc-center">
+      <div class="blok">Een</div>
+      <div class="blok">Twee</div>
+      <div class="blok">Drie</div>
+    </div>
+
+    <p>
+      <code>space-between</code>: dit gebruik je voor een logo links en een menu
+      rechts.
+    </p>
+    <div class="rij jc-between">
+      <div class="blok">Een</div>
+      <div class="blok">Twee</div>
+      <div class="blok">Drie</div>
+    </div>
+
+    <p><code>space-around</code>:</p>
+    <div class="rij jc-around">
+      <div class="blok">Een</div>
+      <div class="blok">Twee</div>
+      <div class="blok">Drie</div>
+    </div>
+
+    <h2>align-items: dwars op de rij</h2>
+    <p>
+      <code>stretch</code> (de standaard): de blokken rekken mee met de hoogte.
+    </p>
+    <div class="rij ai-stretch">
+      <div class="blok">Een</div>
+      <div class="blok blok-rood">Twee<br />twee regels</div>
+      <div class="blok">Drie</div>
+    </div>
+
+    <p>
+      <code>center</code>: verticaal gecentreerd. Dit is de regel waar mensen
+      tien jaar op gewacht hebben.
+    </p>
+    <div class="rij ai-center">
+      <div class="blok">Een</div>
+      <div class="blok blok-rood">Twee<br />twee regels</div>
+      <div class="blok">Drie</div>
+    </div>
+
+    <p><code>flex-end</code>: onderaan uitgelijnd.</p>
+    <div class="rij ai-end">
+      <div class="blok">Een</div>
+      <div class="blok blok-rood">Twee<br />twee regels</div>
+      <div class="blok">Drie</div>
+    </div>
+
+    <h2>flex: hoeveel ruimte krijgt elk blok</h2>
+    <p>Alle blokken <code>flex: 1</code>: ze verdelen de ruimte eerlijk.</p>
+    <div class="rij groei-1">
+      <div class="blok">flex: 1</div>
+      <div class="blok">flex: 1</div>
+      <div class="blok">flex: 1</div>
+    </div>
+
+    <p>Het middelste blok <code>flex: 2</code>: het krijgt dubbel zoveel.</p>
+    <div class="rij groei-2">
+      <div class="blok">flex: 1</div>
+      <div class="blok blok-rood">flex: 2</div>
+      <div class="blok">flex: 1</div>
+    </div>
+
+    <h2>flex-wrap: wat er gebeurt als het niet past</h2>
+    <p>
+      Zonder wrap lopen de blokken buiten hun kader. Maak je venster smal en
+      kijk.
+    </p>
+    <div class="rij nowrap">
+      <div class="blok breed">min-width 220</div>
+      <div class="blok breed">min-width 220</div>
+      <div class="blok breed">min-width 220</div>
+    </div>
+
+    <p>Met <code>flex-wrap: wrap</code> zakken ze naar de volgende regel.</p>
+    <div class="rij wrap">
+      <div class="blok breed">min-width 220</div>
+      <div class="blok breed">min-width 220</div>
+      <div class="blok breed">min-width 220</div>
+    </div>
+  </body>
+</html>

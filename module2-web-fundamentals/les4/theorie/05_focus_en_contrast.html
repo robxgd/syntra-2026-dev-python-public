@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Focus en contrast</title>
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    a { color: #1a4d7a; }
+
+    /* FOUT: de focus-ring wegdoen. Dit is de meest gemaakte a11y-fout in CSS. */
+    .geen-focus a:focus { outline: none; }
+
+    /* GOED: een eigen, duidelijke focus-ring. */
+    .goede-focus a:focus-visible {
+      outline: 3px solid #b34;
+      outline-offset: 2px;
+    }
+
+    /* FOUT: te weinig contrast. */
+    .laag-contrast { color: #b8b8b8; background: #ffffff; }
+
+    /* GOED: wel genoeg contrast. */
+    .hoog-contrast { color: #444; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <h1>Focus en contrast</h1>
+  <p>Klik in de adresbalk en druk op Tab. Bij de eerste groep zie je <strong>niets</strong>
+  gebeuren, en dat is een fout: je weet dan niet waar je bent.</p>
+
+  <h2>Fout: geen focus-ring</h2>
+  <div class="geen-focus"><p><a href="#een">Eerste link</a> en <a href="#twee">tweede link</a></p></div>
+
+  <h2>Goed: zichtbare focus</h2>
+  <div class="goede-focus"><p><a href="#een">Eerste link</a> en <a href="#twee">tweede link</a></p></div>
+
+  <h2>Fout: te licht grijs</h2>
+  <p class="laag-contrast">Deze tekst is nauwelijks leesbaar voor wie minder goed ziet, en op een
+  goedkope laptop in de zon helemaal niet.</p>
+
+  <h2>Goed: donker genoeg</h2>
+  <p class="hoog-contrast">Deze tekst wel. De regel is een contrastverhouding van minstens 4,5
+  tegen 1 voor gewone tekst.</p>
+</body>
+</html>

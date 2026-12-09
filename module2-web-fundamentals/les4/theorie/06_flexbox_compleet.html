@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox: alles op één pagina</title>
+  <style>
+    /* ---------- Basisopmaak van de pagina zelf (niet de lesstof) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0; color: #222; }
+    main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    h1 { margin-top: 0; }
+    h2 { margin-top: 48px; border-bottom: 2px solid #ddd; padding-bottom: 4px; }
+    code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+
+    .item {
+      background: #cfe0ef;
+      border: 2px solid #8fb3cf;
+      padding: 12px 16px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 60px;
+    }
+    .item:nth-child(2) { background: #f4d3cf; border-color: #cf8f8b; }
+    .item:nth-child(3) { background: #d3f4cf; border-color: #8bcf8f; }
+    .item.hoog { padding-top: 32px; padding-bottom: 32px; }
+    .item.groot { font-size: 28px; }
+
+    .kader { border: 2px dashed #999; padding: 8px; background: #fafafa; }
+
+    /* ---------- Deel 1: de speeltuin ---------- */
+    .speeltuin { display: flex; flex-wrap: wrap; gap: 24px; }
+    .bediening { flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px; }
+    .bediening fieldset { border: 1px solid #ccc; padding: 8px 12px; margin: 0; }
+    .bediening legend { font-weight: 700; }
+    .bediening label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .bediening select, .bediening input { font: inherit; width: 150px; }
+    .podium { flex: 3 1 480px; display: flex; flex-direction: column; gap: 12px; }
+
+    #container {
+      display: flex;
+      height: 320px;
+      resize: both;          /* sleep rechtsonder om de container groter of kleiner te maken */
+      overflow: auto;
+    }
+    #css-uitvoer {
+      background: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 6px;
+      font-size: 14px; white-space: pre; overflow-x: auto; margin: 0;
+    }
+
+    /* ---------- Deel 2: de assen ---------- */
+    .assen { display: flex; gap: 24px; flex-wrap: wrap; }
+    .assen > div { flex: 1 1 300px; }
+    .as-rij, .as-kolom { display: flex; gap: 8px; position: relative; }
+    .as-kolom { flex-direction: column; align-items: flex-start; }
+    .pijl { font-size: 14px; color: #b34; font-weight: 700; }
+
+    /* ---------- Deel 3: de klassieke patronen ---------- */
+    .navbalk {
+      display: flex;
+      justify-content: space-between;  /* logo links, menu rechts */
+      align-items: center;
+      background: #1a4d7a; color: white; padding: 12px 16px;
+    }
+    .navbalk ul { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
+    .navbalk a { color: white; }
+
+    .navbalk-auto { display: flex; align-items: center; gap: 16px; background: #333; color: white; padding: 12px 16px; }
+    .navbalk-auto .duw-rechts { margin-left: auto; }   /* alles wat volgt, schuift naar rechts */
+
+    .centreer {
+      display: flex;
+      justify-content: center;   /* horizontaal in het midden */
+      align-items: center;       /* verticaal in het midden */
+      height: 200px;
+    }
+
+    .kaarten { display: flex; flex-wrap: wrap; gap: 16px; }
+    .kaart { flex: 1 1 220px; border: 1px solid #8fb3cf; padding: 16px; display: flex; flex-direction: column; }
+    .kaart p { flex-grow: 1; }   /* duwt de knop naar onderen: knoppen staan op één lijn */
+    .kaart button { align-self: flex-start; }
+
+    .heilige-graal { display: flex; flex-direction: column; gap: 8px; min-height: 300px; }
+    .heilige-graal .midden { display: flex; flex: 1; gap: 8px; }
+    .heilige-graal .midden main { flex: 1; padding: 12px; }
+    .heilige-graal .zij { flex: 0 0 160px; }
+    @media (max-width: 600px) {
+      .heilige-graal .midden { flex-direction: column; }
+      .heilige-graal .zij { flex-basis: auto; }
+    }
+
+    /* ---------- Deel 4: display flex tegenover inline-flex ---------- */
+    .met-flex { display: flex; }
+    .met-inline-flex { display: inline-flex; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Flexbox: alles op één pagina</h1>
+  <p>Eén regel op de <strong>container</strong>, <code>display: flex</code>, en alle directe kinderen
+  worden <strong>flex items</strong>. Daarna zijn er eigenschappen voor de container en eigenschappen
+  voor één item. Deze pagina toont ze allemaal.</p>
+
+  <!-- ===================================================================== -->
+  <h2>1. De speeltuin: alle eigenschappen live</h2>
+  <p>Verander een waarde en kijk wat er gebeurt. Onder de container zie je de CSS die er nu
+  op staat. Sleep de rechteronderhoek van de container om hem smaller of breder te maken.</p>
+
+  <div class="speeltuin">
+    <form class="bediening" id="bediening">
+      <fieldset>
+        <legend>Container</legend>
+        <label>display
+          <select data-doel="container" data-prop="display">
+            <option>flex</option><option>inline-flex</option><option>block</option>
+          </select></label>
+        <label>flex-direction
+          <select data-doel="container" data-prop="flex-direction">
+            <option>row</option><option>row-reverse</option><option>column</option><option>column-reverse</option>
+          </select></label>
+        <label>flex-wrap
+          <select data-doel="container" data-prop="flex-wrap">
+            <option>nowrap</option><option>wrap</option><option>wrap-reverse</option>
+          </select></label>
+        <label>justify-content
+          <select data-doel="container" data-prop="justify-content">
+            <option>flex-start</option><option>flex-end</option><option>center</option>
+            <option>space-between</option><option>space-around</option><option>space-evenly</option>
+          </select></label>
+        <label>align-items
+          <select data-doel="container" data-prop="align-items">
+            <option>stretch</option><option>flex-start</option><option>flex-end</option>
+            <option>center</option><option>baseline</option>
+          </select></label>
+        <label>align-content
+          <select data-doel="container" data-prop="align-content">
+            <option>normal</option><option>flex-start</option><option>flex-end</option><option>center</option>
+            <option>space-between</option><option>space-around</option><option>space-evenly</option><option>stretch</option>
+          </select></label>
+        <label>gap
+          <select data-doel="container" data-prop="gap">
+            <option>0px</option><option>8px</option><option>16px</option><option>32px</option><option>16px 48px</option>
+          </select></label>
+        <label>aantal items
+          <input type="number" id="aantal" min="1" max="12" value="5"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Item 2 (het rode)</legend>
+        <label>order
+          <input type="number" data-doel="item" data-prop="order" value="0" min="-5" max="5"></label>
+        <label>flex-grow
+          <input type="number" data-doel="item" data-prop="flex-grow" value="0" min="0" max="10"></label>
+        <label>flex-shrink
+          <input type="number" data-doel="item" data-prop="flex-shrink" value="1" min="0" max="10"></label>
+        <label>flex-basis
+          <select data-doel="item" data-prop="flex-basis">
+            <option>auto</option><option>0</option><option>100px</option><option>200px</option><option>50%</option>
+          </select></label>
+        <label>align-self
+          <select data-doel="item" data-prop="align-self">
+            <option>auto</option><option>flex-start</option><option>flex-end</option>
+            <option>center</option><option>baseline</option><option>stretch</option>
+          </select></label>
+      </fieldset>
+      <button type="reset">Alles terugzetten</button>
+    </form>
+
+    <div class="podium">
+      <div class="kader" id="container"></div>
+      <pre id="css-uitvoer"></pre>
+    </div>
+  </div>
+
+  <p><strong>Om te tonen in de speeltuin, in deze volgorde:</strong></p>
+  <ol>
+    <li><code>display</code> op <code>block</code> en terug op <code>flex</code>: de items gaan naast elkaar staan.</li>
+    <li><code>flex-direction: column</code>: nu draait <code>justify-content</code> verticaal en
+      <code>align-items</code> horizontaal. De assen draaien mee.</li>
+    <li><code>justify-content</code>: alle zes waarden, vooral het verschil tussen
+      <code>space-between</code>, <code>space-around</code> en <code>space-evenly</code>.</li>
+    <li><code>align-items: baseline</code>: item 3 heeft grotere tekst, de onderkant van de letters komt op één lijn.</li>
+    <li>Aantal items op 12 en <code>flex-wrap: wrap</code>: pas nu doet <code>align-content</code> iets,
+      want er zijn meerdere rijen.</li>
+    <li>Item 2: <code>order: -1</code> zet het vooraan, zonder de html te veranderen.</li>
+    <li>Item 2: <code>flex-grow: 1</code> neemt alle vrije ruimte. <code>flex-shrink: 0</code>
+      weigert te krimpen als je de container smal sleept.</li>
+    <li>Item 2: <code>flex-basis: 200px</code> is de startbreedte voor groeien of krimpen.</li>
+    <li>Item 2: <code>align-self</code> overschrijft <code>align-items</code> voor één item.</li>
+  </ol>
+
+  <!-- ===================================================================== -->
+  <h2>2. Twee assen: de hoofdas en de dwarsas</h2>
+  <p><code>justify-content</code> werkt altijd langs de <strong>hoofdas</strong>,
+  <code>align-items</code> altijd langs de <strong>dwarsas</strong>. Welke as horizontaal is,
+  hangt af van <code>flex-direction</code>.</p>
+  <div class="assen">
+    <div>
+      <p><code>flex-direction: row</code> (de standaard)</p>
+      <div class="kader as-rij"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div>
+      <p class="pijl">hoofdas: van links naar rechts → &nbsp; dwarsas: van boven naar onder ↓</p>
+    </div>
+    <div>
+      <p><code>flex-direction: column</code></p>
+      <div class="kader as-kolom"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div>
+      <p class="pijl">hoofdas: van boven naar onder ↓ &nbsp; dwarsas: van links naar rechts →</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <h2>3. Kortschriften</h2>
+  <table>
+    <tr><th>Kortschrift</th><th>Betekent</th></tr>
+    <tr><td><code>flex-flow: row wrap</code></td><td><code>flex-direction: row; flex-wrap: wrap</code></td></tr>
+    <tr><td><code>flex: 1</code></td><td><code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%</code></td></tr>
+    <tr><td><code>flex: auto</code></td><td><code>flex-grow: 1; flex-shrink: 1; flex-basis: auto</code></td></tr>
+    <tr><td><code>flex: none</code></td><td><code>flex-grow: 0; flex-shrink: 0; flex-basis: auto</code></td></tr>
+    <tr><td><code>flex: 0 0 200px</code></td><td>altijd precies 200 pixels, niet groeien, niet krimpen</td></tr>
+    <tr><td><code>gap: 16px 48px</code></td><td><code>row-gap: 16px; column-gap: 48px</code></td></tr>
+  </table>
+
+  <!-- ===================================================================== -->
+  <h2>4. display: flex tegenover inline-flex</h2>
+  <p><code>flex</code> gedraagt zich naar buiten als een blok: het neemt de hele breedte.
+  <code>inline-flex</code> is maar zo breed als zijn inhoud en staat in de tekst.</p>
+  <p>Tekst ervoor <span class="kader met-flex"><span class="item">1</span><span class="item">2</span></span> tekst erna.</p>
+  <p>Tekst ervoor <span class="kader met-inline-flex"><span class="item">1</span><span class="item">2</span></span> tekst erna.</p>
+
+  <!-- ===================================================================== -->
+  <h2>5. De patronen die je echt gaat gebruiken</h2>
+
+  <h3>Navigatiebalk: logo links, menu rechts</h3>
+  <p><code>justify-content: space-between</code> en <code>align-items: center</code>.</p>
+  <nav class="navbalk">
+    <strong>Logo</strong>
+    <ul><li><a href="#">Home</a></li><li><a href="#">Over ons</a></li><li><a href="#">Contact</a></li></ul>
+  </nav>
+
+  <h3>Eén item naar rechts duwen met margin-left: auto</h3>
+  <div class="navbalk-auto">
+    <strong>Logo</strong><span>Home</span><span>Over ons</span>
+    <span class="duw-rechts">Inloggen</span>
+  </div>
+
+  <h3>Perfect centreren, horizontaal en verticaal</h3>
+  <div class="kader centreer"><div class="item">Precies in het midden</div></div>
+
+  <h3>Kaarten die meebewegen, met de knoppen op één lijn</h3>
+  <p>Maak je venster smal: <code>flex-wrap: wrap</code> plus <code>flex: 1 1 220px</code> zet ze
+  onder elkaar, zonder media query. In elke kaart zit opnieuw een flex-container
+  (<code>column</code>), en <code>flex-grow: 1</code> op de tekst duwt de knop naar onder.</p>
+  <div class="kaarten">
+    <article class="kaart"><h4>Intake</h4><p>Kort.</p><button>Meer</button></article>
+    <article class="kaart"><h4>Begeleiding</h4><p>Een veel langere tekst die meer plaats inneemt dan de andere kaarten, zodat je ziet dat de knop toch onderaan blijft.</p><button>Meer</button></article>
+    <article class="kaart"><h4>Opvolging</h4><p>Middellang, twee regels ongeveer.</p><button>Meer</button></article>
+  </div>
+
+  <h3>Paginalayout: header, zijbalken, inhoud, footer</h3>
+  <p>Flex in flex: een kolom voor de pagina, een rij voor het midden. Onder 600 pixels gaat het
+  midden ook in een kolom.</p>
+  <div class="heilige-graal">
+    <div class="item">header</div>
+    <div class="midden">
+      <div class="item zij">nav</div>
+      <main class="kader">inhoud: groeit met <code>flex: 1</code></main>
+      <div class="item zij">aside</div>
+    </div>
+    <div class="item">footer</div>
+  </div>
+</main>
+
+<script>
+  // Alleen voor de speeltuin: zet de gekozen waarden op de container en op item 2,
+  // en toon de CSS die er nu op staat.
+  const container = document.querySelector('#container');
+  const bediening = document.querySelector('#bediening');
+  const uitvoer = document.querySelector('#css-uitvoer');
+  const aantal = document.querySelector('#aantal');
+
+  function maakItems() {
+    container.innerHTML = '';
+    for (let i = 1; i <= Number(aantal.value); i++) {
+      const item = document.createElement('div');
+      item.className = 'item';
+      item.textContent = i;
+      if (i === 1) item.classList.add('hoog');
+      if (i === 3) item.classList.add('groot');
+      container.append(item);
+    }
+  }
+
+  function pasToe() {
+    const item2 = container.children[1];
+    const regels = { container: [], item: [] };
+    for (const veld of bediening.querySelectorAll('[data-prop]')) {
+      const doel = veld.dataset.doel === 'container' ? container : item2;
+      if (!doel) continue;
+      doel.style.setProperty(veld.dataset.prop, veld.value);
+      regels[veld.dataset.doel].push(`  ${veld.dataset.prop}: ${veld.value};`);
+    }
+    uitvoer.textContent =
+      `.container {\n${regels.container.join('\n')}\n}\n\n.item-2 {\n${regels.item.join('\n')}\n}`;
+  }
+
+  bediening.addEventListener('input', () => { maakItems(); pasToe(); });
+  bediening.addEventListener('reset', () => setTimeout(() => { maakItems(); pasToe(); }));
+  maakItems();
+  pasToe();
+</script>
+</body>
+</html>

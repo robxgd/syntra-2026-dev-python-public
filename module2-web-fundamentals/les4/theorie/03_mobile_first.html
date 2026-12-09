@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Mobile first</title>
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    /* MOBILE FIRST: eerst de smalle versie, en met min-width breid je uit.
+       Dit is de volgorde die je aanhoudt, en de reden staat in de les. */
+
+    .kaarten {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kaart {
+      flex: 1 1 100%;          /* op een telefoon: één per rij */
+      border: 1px solid #8fb3cf;
+      background: #cfe0ef;
+      padding: 12px;
+    }
+
+    /* Vanaf 600px: twee per rij */
+    @media (min-width: 600px) {
+      .kaart { flex: 1 1 calc(50% - 12px); }
+    }
+
+    /* Vanaf 900px: drie per rij */
+    @media (min-width: 900px) {
+      .kaart { flex: 1 1 calc(33.333% - 12px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Mobile first</h1>
+  <p>Maak je venster smal en dan weer breed. De kaarten gaan van één naar twee naar drie per
+  rij, en de code hierboven leest van smal naar breed.</p>
+
+  <div class="kaarten">
+    <article class="kaart"><h2>Een</h2><p>Eerste kaart.</p></article>
+    <article class="kaart"><h2>Twee</h2><p>Tweede kaart.</p></article>
+    <article class="kaart"><h2>Drie</h2><p>Derde kaart.</p></article>
+    <article class="kaart"><h2>Vier</h2><p>Vierde kaart.</p></article>
+    <article class="kaart"><h2>Vijf</h2><p>Vijfde kaart.</p></article>
+    <article class="kaart"><h2>Zes</h2><p>Zesde kaart.</p></article>
+  </div>
+</body>
+</html>
