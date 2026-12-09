@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zichtbare focus en leesbaar contrast</title>
+  <style>
+    body {
+      margin: 24px;
+      color: #222;
+      background: #fff;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: #1a4d7a; }
+
+    a:focus-visible {
+      outline: 3px solid #b34;
+      outline-offset: 2px;
+    }
+
+    .net-voldoende-contrast { color: #767676; }
+    .hoger-contrast { color: #444; }
+  </style>
+</head>
+<body>
+  <h1>Zichtbare focus en leesbaar contrast</h1>
+  <p>Druk op Tab. Elke link krijgt een rode ring zodra de toetsenbordfocus erop staat.</p>
+
+  <h2>Eerste groep links</h2>
+  <p><a href="#contrast">Naar het contrastvoorbeeld</a> en <a href="#controle">naar de controle</a>.</p>
+
+  <h2>Tweede groep links</h2>
+  <p><a href="#net-voldoende">Naar de lichtgrijze tekst</a> en <a href="#donkerder">naar de donkergrijze tekst</a>.</p>
+
+  <h2 id="contrast">Contrast op wit</h2>
+  <p id="net-voldoende" class="net-voldoende-contrast">Deze lichtgrijze tekst haalt ongeveer 4,54:1.</p>
+  <p id="donkerder" class="hoger-contrast">Deze donkergrijze tekst heeft meer contrast.</p>
+
+  <h2 id="controle">Zelf controleren</h2>
+  <p>Meet het contrast met de kleurkiezer in DevTools. Schakel daarna de CSS uit en controleer
+    of de links en de tekst nog op de pagina staan.</p>
+</body>
+</html>

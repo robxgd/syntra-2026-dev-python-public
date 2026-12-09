@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakkerij Van Loo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #222;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    header, main, footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #1a4d7a;
+      color: white;
+    }
+
+    header h1 { margin: 0; }
+
+    header nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    header a { color: white; }
+
+    .kaarten {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .kaart {
+      flex: 1 1 100%;
+      min-width: 0;
+      border: 1px solid #ccc;
+      padding: 16px;
+      background: #f8f8f8;
+    }
+
+    .kaart img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (min-width: 600px) {
+      .kaart { flex-basis: calc((100% - 16px) / 2); }
+    }
+
+    @media (min-width: 900px) {
+      .kaart { flex-basis: calc((100% - 32px) / 3); }
+    }
+
+    footer { background: #eee; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bakkerij Van Loo</h1>
+    <nav>
+      <ul>
+        <li><a href="#assortiment">Assortiment</a></li>
+        <li><a href="#over">Over ons</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2 id="assortiment">Wat we bakken</h2>
+    <p id="over">In onze bakkerij maken we zuurdesem, volkorenbrood en op zaterdag ook notenbrood.</p>
+
+    <div class="kaarten">
+      <article class="kaart">
+        <h3>Zuurdesem</h3>
+        <p>Elke ochtend om vier uur begint het deeg.</p>
+        <img src="../oefeningen/img/brood.svg" alt="Drie broden op een plank">
+      </article>
+      <article class="kaart">
+        <h3>Volkoren</h3>
+        <p>Met de volle graankorrel, en dus met meer vezels.</p>
+        <img src="../oefeningen/img/brood.svg" alt="Drie broden op een plank">
+      </article>
+      <article class="kaart">
+        <h3>Notenbrood</h3>
+        <p>Enkel op zaterdag, met hazelnoot uit de streek.</p>
+        <img src="../oefeningen/img/brood.svg" alt="Drie broden op een plank">
+      </article>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <p>Bakkerij Van Loo, Kerkstraat 1. Open van dinsdag tot zaterdag, 7u tot 18u.</p>
+  </footer>
+</body>
+</html>

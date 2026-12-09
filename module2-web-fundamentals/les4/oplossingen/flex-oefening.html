@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox oefenen</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .rij {
+      display: flex;
+      border: 2px dashed #999;
+      padding: 8px;
+      margin-bottom: 24px;
+    }
+
+    .rij > div {
+      background: #cfe0ef;
+      border: 1px solid #8fb3cf;
+      padding: 12px;
+    }
+
+    .gecentreerd { justify-content: center; }
+    .verdeeld { justify-content: space-between; }
+    .gelijke-hoogte { align-items: stretch; }
+
+    .verticaal-gecentreerd {
+      align-items: center;
+      height: 120px;
+    }
+
+    .verhouding > div {
+      flex: 1;
+      min-width: 0;
+      padding-inline: 0;
+      text-align: center;
+    }
+
+    .verhouding > div:nth-child(2) { flex: 2; }
+
+    .responsief {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .responsief > div { flex: 1 1 100%; }
+
+    @media (min-width: 600px) {
+      .responsief > div { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Flexbox oefenen</h1>
+
+  <h2>1. Horizontaal centreren</h2>
+  <div class="rij gecentreerd"><div>Een</div><div>Twee</div><div>Drie</div></div>
+
+  <h2>2. Ruimte tussen de blokken</h2>
+  <div class="rij verdeeld"><div>Een</div><div>Twee</div><div>Drie</div></div>
+
+  <h2>3. Gelijke hoogtes</h2>
+  <div class="rij gelijke-hoogte"><div>Een</div><div>Twee<br>met een tweede regel</div><div>Drie</div></div>
+
+  <h2>4. Verticaal centreren</h2>
+  <div class="rij verticaal-gecentreerd"><div>Een</div><div>Twee<br>met een tweede regel</div><div>Drie</div></div>
+
+  <h2>5. Het middelste blok is dubbel zo breed</h2>
+  <div class="rij verhouding"><div>Een</div><div>Twee</div><div>Drie</div></div>
+
+  <h2>6. Stapelen op een smal scherm</h2>
+  <div class="rij responsief"><div>Een</div><div>Twee</div><div>Drie</div></div>
+</body>
+</html>
