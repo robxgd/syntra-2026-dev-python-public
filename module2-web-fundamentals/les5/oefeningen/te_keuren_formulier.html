@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <title>Inschrijfformulier</title>
+  <title>Nieuwe taak</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 24px; max-width: 40rem; }
     input, select, textarea { display: block; width: 100%; padding: 8px; margin: 4px 0 12px; }
@@ -10,18 +10,30 @@
   </style>
 </head>
 <body>
-  <h1>Schrijf je in voor de avondcursus</h1>
+  <h1>Mijn taken</h1>
 
   <form action="#" method="post">
-    <input type="text" placeholder="Voornaam" name="voornaam">
+    <input type="text" placeholder="Titel van de taak" name="titel">
 
-    <input type="text" placeholder="Achternaam" name="achternaam">
+    <input type="text" placeholder="Deadline" name="deadline">
 
-    <label>E-mailadres</label>
-    <input type="text" name="email">
+    <label>Prioriteit</label>
+    <input type="text" name="prioriteit">
 
-    <label for="tel">Telefoonnummer (verplicht)</label>
-    <input type="text" id="telefnr" name="telefoon">
+    <label for="cat">Categorie</label>
+    <input type="text" id="categorie" name="categorie">
+
+    <label for="notities">Notities (verplicht)</label>
+    <textarea id="notities" name="notities" rows="3"></textarea>
+
+    <label for="naam">Je volledige naam</label>
+    <input type="text" id="naam" name="naam">
+
+    <label for="mail">E-mailadres</label>
+    <input type="text" id="mail" name="e-mail">
+
+    <label for="tel">Telefoonnummer</label>
+    <input type="text" id="tel" name="telefoon">
 
     <label for="adres">Straat en huisnummer</label>
     <input type="text" id="adres" name="adres">
@@ -29,29 +41,11 @@
     <label for="postcode">Postcode</label>
     <input type="text" id="postcode" name="postcode">
 
-    <label for="gemeente">Gemeente</label>
-    <input type="text" id="gemeente" name="gemeente">
-
     <label for="geb">Geboortedatum</label>
     <input type="text" id="geb" name="geboortedatum">
 
-    <label for="rijks">Rijksregisternummer</label>
-    <input type="text" id="rijks" name="rijksregisternummer">
-
-    <label for="dieet">Dieetwensen</label>
-    <select id="dieet" name="dieet">
-      <option value="">Kies een optie</option>
-      <option value="geen">Geen</option>
-      <option value="veg">Vegetarisch</option>
-    </select>
-
-    <label for="opm">Opmerkingen</label>
-    <textarea id="opm" name="opmerkingen" rows="3"></textarea>
-
-    <p>
-      <input type="checkbox" id="voorw" name="voorwaarden">
-      <label for="voorw">Ik ga akkoord met de algemene voorwaarden.</label>
-    </p>
+    <label for="werk">Naam van je werkgever</label>
+    <input type="text" id="werk" name="werkgever">
 
     <button type="submit">OK</button>
   </form>

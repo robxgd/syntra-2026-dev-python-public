@@ -2,8 +2,8 @@
 
 > ± 30 minuten · in duo's · je hebt `te_keuren_formulier.html` nodig
 
-Een inschrijfformulier dat werkt en dat op negen punten fout is. Jij gaat het keuren, en dan
-verbeteren. Dit is precies wat er op het examen gevraagd wordt bij het onderdeel formulieren.
+Het taakformulier van deze app: het werkt, en het is op negen punten fout. Jij gaat het keuren, en
+dan verbeteren. Dit is precies wat er op het examen gevraagd wordt bij het onderdeel formulieren.
 
 ---
 
@@ -45,31 +45,33 @@ De negen problemen, allemaal nagekeken in de browser:
 
 | # | Probleem | Bewijs |
 |---|---|---|
-| 1 | Voornaam heeft alleen een placeholder, geen label | geen `label`, dus de naam van het veld verdwijnt zodra je typt |
-| 2 | Achternaam heeft alleen een placeholder, geen label | idem |
-| 3 | Het e-maillabel is niet gekoppeld: geen `for`, geen `id` | klikken op "E-mailadres" doet niets |
-| 4 | Het telefoonlabel wijst naar `tel`, maar het veld heeft `id="telefnr"` | één letter verschil, en de koppeling is weg |
-| 5 | Alles is `type="text"` | `email`, `date` en `tel` bestaan, en elk heeft eigen controle en eigen toetsenbord |
-| 6 | Niets is verplicht, terwijl er "verplicht" bij het telefoonnummer staat | geen enkel `required` in de code |
+| 1 | De titel heeft alleen een placeholder, geen label | geen `label`, dus de zichtbare naam verdwijnt zodra je typt |
+| 2 | De deadline heeft alleen een placeholder, geen label | idem |
+| 3 | Het prioriteitlabel is niet gekoppeld: geen `for`, geen `id` | klikken op "Prioriteit" doet niets, en in de Accessibility-tab staat er geen naam |
+| 4 | Het categorielabel wijst naar `cat`, maar het veld heeft `id="categorie"` | één woord verschil, en de koppeling is weg |
+| 5 | Alles is `type="text"` | `date` bestaat voor de deadline, en prioriteit en categorie horen een `select` te zijn |
+| 6 | Niets is verplicht, terwijl er "verplicht" bij de notities staat | geen enkel `required` in de code |
 | 7 | Er is geen enkele foutmelding, geen `aria-invalid`, geen `role="alert"` | vul onzin in, druk op OK, en er gebeurt niets |
-| 8 | Er worden zes gegevens gevraagd die niet nodig zijn | adres, postcode, gemeente, geboortedatum, rijksregisternummer, telefoonnummer |
+| 8 | Er worden zes gegevens gevraagd die een taak niet nodig heeft | naam, e-mailadres, telefoonnummer, adres, postcode, geboortedatum, werkgever |
 | 9 | De knop zegt "OK" | een knop hoort te zeggen wat er gebeurt |
 
 Probleem 5, 7 en 8 zijn de zwaarste. Probleem 1 tot 4 zijn de makkelijkste om te vinden, en
 probleem 8 is het enige dat je niet in de browser ziet: dat zie je door na te denken over wat
 de taak echt vraagt.
 
+Twee dingen om op te letten bij probleem 1 en 2. De Accessibility-tab geeft die twee velden
+**wel** een naam, want de browser gebruikt de placeholder als naam. In de praktijk is dat geen
+naam: de tekst is weg zodra er iets in het veld staat. En bij probleem 4 is het net andersom: het
+label staat er wel, maar wijst naar een `id` dat niet bestaat, dus het veld heeft geen naam.
+
 ## Hoe je probleem 8 verantwoordt
 
-Voor elke cursusavond heb je nodig: wie je bent, hoe we je bereiken, en met hoeveel je komt.
-Dat is een naam, een e-mailadres en een aantal. Punt.
+Om een taak in je eigen lijst te zetten heb je één ding nodig: wat er moet gebeuren. Een deadline
+is nuttig, een categorie ook. Punt.
 
-Je hebt **niet** nodig: je straat, je postcode, je gemeente, je geboortedatum en je
-rijksregisternummer. Dat laatste is een bijzondere categorie persoonsgegeven, en het is precies
-het soort gegeven waar een datalek pijn doet.
-
-Telefoonnummer is een twijfelgeval: de zaak kan het nodig vinden voor een last-minute
-annulering. Als je het vraagt, maak het dan optioneel en zeg erbij waarom je het vraagt.
+Je hebt **niet** nodig: je naam, je e-mailadres, je telefoonnummer, je straat, je postcode, je
+geboortedatum en je werkgever. De app is van jou, jij bent al binnen, en niets van dat alles
+verandert iets aan de taak.
 
 De GDPR-regel heet **dataminimalisatie**. De vraag die je op het examen moet kunnen beantwoorden:
 *waarom vraag je dit, en wat gebeurt ermee?* Als je geen antwoord hebt, vraag je het niet.
@@ -78,23 +80,41 @@ De GDPR-regel heet **dataminimalisatie**. De vraag die je op het examen moet kun
 
 ```html
 <form action="#" method="post" novalidate>
-  <label for="voornaam">Voornaam</label>
-  <input type="text" id="voornaam" name="voornaam" required autocomplete="given-name">
+  <label for="titel">Titel van de taak</label>
+  <input type="text" id="titel" name="titel" required>
 
-  <label for="email">E-mailadres</label>
-  <input type="email" id="email" name="email" required autocomplete="email">
+  <label for="deadline">Deadline</label>
+  <input type="date" id="deadline" name="deadline" required>
 
-  <label for="aantal">Met hoeveel personen kom je?</label>
-  <input type="number" id="aantal" name="aantal" min="1" max="4" required>
+  <label for="prioriteit">Prioriteit</label>
+  <select id="prioriteit" name="prioriteit">
+    <option value="normaal">Normaal</option>
+    <option value="hoog">Hoog</option>
+    <option value="laag">Laag</option>
+  </select>
 
-  <button type="submit">Schrijf me in</button>
+  <label for="categorie">Categorie</label>
+  <select id="categorie" name="categorie">
+    <option value="">Kies een categorie</option>
+    <option value="werk">Werk</option>
+    <option value="prive">Privé</option>
+    <option value="studies">Studies</option>
+  </select>
+
+  <label for="notities">Notities</label>
+  <textarea id="notities" name="notities" rows="3"></textarea>
+
+  <button type="submit">Taak toevoegen</button>
 </form>
 ```
 
-Vijf regels minder dan het origineel, en alles wat ertoe doet zit erin.
+Zeven velden minder dan het origineel, en alles wat ertoe doet zit erin.
 
 ## Klaar en tijd over?
 
-Vergelijk het aantal velden voor en na. Het origineel heeft er twaalf, de correcte versie drie.
+Vergelijk het aantal velden voor en na. Het origineel heeft er twaalf, de correcte versie vijf.
 Vraag je af wat dat betekent voor het aantal mensen dat het formulier afmaakt. Dat is geen
 theorie: elk veld dat je toevoegt, kost je gebruikers.
+
+En de tweede vraag: welke van die vijf zijn echt nodig om de taak te doen? Als je er drie van
+schrapt, wat gaat er dan mis?

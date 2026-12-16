@@ -1,19 +1,20 @@
 # Oefening 1: Een formulier van nul
 
-> ± 45 minuten · individueel · je hebt `start_inschrijving.html` nodig
+> ± 45 minuten · individueel · je hebt `start_nieuwe_taak.html` nodig
 
-Je bouwt het inschrijfformulier voor een kookworkshop. Twee velden zijn al klaar als voorbeeld,
-de rest vul jij in. Dit is de oefening waar alles van de eerste vier avonden samenkomt.
+Je bouwt het formulier waarmee je een taak aan een takenlijst toevoegt. Twee velden zijn al klaar
+als voorbeeld, de rest vul jij in. Dit is de oefening waar alles van de eerste vier avonden
+samenkomt.
 
 ---
 
 ## Wat er al staat
 
-Open `start_inschrijving.html`. Twee velden zijn afgewerkt en ze zijn je voorbeeld:
+Open `start_nieuwe_taak.html`. Twee velden zijn afgewerkt en ze zijn je voorbeeld:
 
 - een `label` met een `for` die naar de `id` van het veld wijst
 - een `type` dat bij de inhoud past
-- `autocomplete` zodat de browser kan aanvullen
+- `autocomplete` waar dat zin heeft
 - een `aria-describedby` die naar de uitleg én naar de foutmelding wijst
 - een lege `p` met `role="alert"` die later de foutmelding krijgt
 
@@ -26,20 +27,26 @@ Vul het formulier aan met deze velden. Elk veld heeft dezelfde vier eisen: een l
 
 | Veld | Type | Verplicht | Bijzonderheid |
 |---|---|---|---|
-| Naam | `text` | ja | al klaar |
-| E-mailadres | `email` | ja | al klaar |
-| Aantal personen | `number` | ja | `min="1"` en `max="4"` |
-| Datum van de workshop | `date` | ja | |
-| Dieetwensen | `select` | nee | met een lege eerste optie |
-| Opmerkingen | `textarea` | nee | |
-| Akkoord met de voorwaarden | `checkbox` | ja | de enige plek waar een `label` om het veld mag |
+| Titel van de taak | `text` | ja | al klaar |
+| Deadline | `date` | ja | al klaar |
+| Categorie | `select` | ja | met een lege eerste optie, en de opties Werk, Privé en Studies |
+| Duur in minuten | `number` | nee | `min="5"`, `max="480"` en `step="5"` |
+| Notities | `textarea` | nee | |
+| Wekelijks herhalen | `checkbox` | nee | de enige plek waar een `label` om het veld mag |
+| Prioriteit | drie `radio`-velden | ja | Laag, Normaal en Hoog, in de `fieldset` van opdracht A |
+
+De klasse `keuze` staat al in de CSS van het startbestand. Gebruik ze voor de radio's en voor de
+checkbox, dan staan ze netjes naast hun label.
 
 ## De twee extra opdrachten
 
-**A. Groepeer de dieetwensen.** Zet de `select` voor dieetwensen én een tweede vraag
-("Allergieën, of iets anders dat we moeten weten?") samen in een `fieldset` met een `legend`.
-Waarom: een `fieldset` hoort bij elkaar, en een schermlezer leest de `legend` mee bij elk veld
-erin. Dat is het verschil tussen "Vegetarisch" en "Dieetwensen, Vegetarisch".
+**A. Groepeer de prioriteit.** Zet de drie radio's in een `fieldset` met een `legend`, en zet de
+`legend` op "Prioriteit". Zet `required` op één van de drie radio's: de browser eist dan dat er
+één van de groep gekozen is.
+
+Waarom: zonder `legend` leest een schermlezer "Hoog, keuzerondje" en weet de gebruiker niet waar
+"Hoog" bij hoort. Met `legend` leest hij "Prioriteit, Hoog, keuzerondje". Dat is het hele verschil,
+en het is één element extra.
 
 **B. Schrijf de validatie.** Voor de twee afgewerkte velden staat er nog geen JavaScript. Voeg
 onderaan het bestand een `<script>` toe dat bij het verlaten van een veld controleert of het
@@ -84,7 +91,9 @@ met je ogen dicht als je durft. Als je niet weet waar je bent, klopt er iets nie
 
 ## Klaar en tijd over?
 
-- Voeg een tweede foutmelding toe voor het aantal personen, met dezelfde opbouw.
+- Voeg een tweede foutmelding toe voor de deadline, met dezelfde opbouw als die van de titel.
 - Zet de knop op `type="submit"` en zorg dat het formulier niet echt verstuurd wordt. Zoek op
   wat `novalidate` op de `form` doet, en waarom het hier handig is: de browser zou zijn eigen
   Engelse meldingen tonen in plaats van die van jou.
+- Zet de drie prioriteiten in de volgorde Laag, Normaal, Hoog. Kijk in de `Accessibility`-tab
+  welke namen de drie radio's krijgen, en waarom de `legend` daarbij hoort.

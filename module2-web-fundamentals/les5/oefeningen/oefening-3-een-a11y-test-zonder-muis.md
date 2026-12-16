@@ -47,7 +47,7 @@ door je formulier en luister naar wat er gezegd wordt bij elk veld.
 
 Je wil dit horen:
 
-> "Naam, invoerveld, verplicht"
+> "Titel van de taak, invoerveld, verplicht"
 
 En niet dit:
 

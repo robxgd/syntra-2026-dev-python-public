@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inschrijven voor de kookworkshop</title>
+  <title>Mijn taken</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -68,26 +68,28 @@
   </style>
 </head>
 <body>
-  <h1>Inschrijven voor de kookworkshop</h1>
-  <p>Eén avond, vier uur, en je gaat naar huis met je eigen zuurdesem. Maximum twaalf personen.</p>
+  <h1>Mijn taken</h1>
+  <p>Vandaag voeg je je eerste taak toe aan je eigen takenlijst.</p>
 
-  <form id="inschrijving" novalidate>
-    <div id="w-naam">
-      <label for="naam">Naam</label>
-      <input type="text" id="naam" name="naam" required autocomplete="name"
-             aria-describedby="naam-fout">
-      <p class="fout" id="naam-fout" role="alert"></p>
+  <form id="nieuwe-taak" novalidate>
+    <div id="w-titel">
+      <label for="titel">Titel van de taak</label>
+      <input type="text" id="titel" name="titel" required autocomplete="off"
+             aria-describedby="titel-hint titel-fout">
+      <p class="hint" id="titel-hint">Kort en duidelijk, bijvoorbeeld "Factuur versturen".</p>
+      <p class="fout" id="titel-fout" role="alert"></p>
     </div>
 
-    <div id="w-email">
-      <label for="email">E-mailadres</label>
-      <input type="email" id="email" name="email" required autocomplete="email"
-             aria-describedby="email-hint email-fout">
-      <p class="hint" id="email-hint">Hier sturen we de bevestiging naartoe.</p>
-      <p class="fout" id="email-fout" role="alert"></p>
+    <div id="w-deadline">
+      <label for="deadline">Deadline</label>
+      <input type="date" id="deadline" name="deadline" required
+             aria-describedby="deadline-fout">
+      <p class="fout" id="deadline-fout" role="alert"></p>
     </div>
 
     <!-- De rest vul jij in. Zie de oefening. -->
+
+    <button type="button">Taak toevoegen</button>
   </form>
 </body>
 </html>
