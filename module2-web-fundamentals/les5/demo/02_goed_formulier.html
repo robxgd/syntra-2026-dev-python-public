@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goed formulier</title>
+  <link rel="stylesheet" href="basis.css">
+</head>
+<body>
+  <h1>Inschrijven voor de nieuwsbrief</h1>
+
+  <p>Drie velden in plaats van vijf, met labels, met types, en met één verplicht veld.</p>
+
+  <form>
+    <label for="naam">Naam</label>
+    <input type="text" id="naam" name="naam" autocomplete="name">
+
+    <label for="email">E-mailadres</label>
+    <input type="email" id="email" name="email" required autocomplete="email"
+           aria-describedby="email-uitleg">
+    <p id="email-uitleg">We sturen je één mail per maand. Je kan je altijd uitschrijven.</p>
+
+    <label for="taal">In welke taal wil je de mail?</label>
+    <select id="taal" name="taal">
+      <option value="nl">Nederlands</option>
+      <option value="fr">Frans</option>
+      <option value="en">Engels</option>
+    </select>
+
+    <button type="submit">Schrijf me in voor de nieuwsbrief</button>
+  </form>
+
+  <div class="kader">
+    <p><strong>Waarom dit beter is:</strong> elk veld heeft een label dat blijft staan, het
+    e-mailveld heeft het juiste type zodat de browser zelf controleert, en de knop zegt wat er
+    gebeurt. En er is geen telefoonnummer, geen geboortedatum en geen land: die heb je niet nodig
+    om een mail te sturen.</p>
+  </div>
+</body>
+</html>

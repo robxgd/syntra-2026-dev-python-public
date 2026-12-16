@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slecht formulier</title>
+  <link rel="stylesheet" href="basis.css">
+</head>
+<body>
+  <h1>Inschrijven voor de nieuwsbrief</h1>
+
+  <p>Dit formulier werkt. Het is alleen onbruikbaar. Klik in het eerste veld en probeer het in te
+  vullen met alleen een toetsenbord.</p>
+
+  <form>
+    <!-- Geen label. Wie het veld niet ziet, weet niet wat er gevraagd wordt. -->
+    <input type="text" placeholder="Naam" name="naam">
+
+    <!-- Placeholder in plaats van label: verdwijnt zodra je begint te typen -->
+    <input type="text" placeholder="E-mailadres" name="email">
+
+    <!-- Geen type: de browser weet niet dat dit een e-mail is, dus geen toetsenbord met @
+         op een telefoon, en geen eigen controle -->
+    <input type="text" placeholder="Geboortedatum" name="geboorte">
+
+    <!-- Alles verplicht, ook wat niet nodig is -->
+    <input type="text" placeholder="Telefoonnummer" name="telefoon" required>
+
+    <!-- Een invoerveld waar een keuzelijst hoort -->
+    <input type="text" placeholder="Land" name="land">
+
+    <button>Verstuur</button>
+  </form>
+
+  <div class="kader">
+    <p><strong>Wat er mis is:</strong> geen enkel label, geen enkel type, alles verplicht, en een
+    placeholder die doet alsof hij een label is. De knop zegt "Verstuur" in plaats van wat er
+    verstuurd wordt.</p>
+  </div>
+</body>
+</html>

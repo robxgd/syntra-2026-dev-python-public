@@ -1,0 +1,36 @@
+/* Basisopmaak voor de demo's, niet de lesstof. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  margin: 24px;
+  max-width: 40rem;
+  color: #222;
+}
+
+label { display: block; margin-top: 16px; font-weight: 600; }
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  font: inherit;
+  border: 1px solid #999;
+  border-radius: 3px;
+}
+
+button {
+  margin-top: 24px;
+  padding: 10px 20px;
+  font: inherit;
+  background: #1a4d7a;
+  color: white;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.kader { border: 2px solid #b34; padding: 12px; margin-top: 32px; }
