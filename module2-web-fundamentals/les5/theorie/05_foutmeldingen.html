@@ -16,19 +16,18 @@
 <body>
   <h1>Foutmeldingen die werken</h1>
 
-  <p>Het takenformulier stuurt een herinnering per mail, dus er staat een e-mailveld in. Typ iets
-  ongeldigs, bijvoorbeeld <code>rob@</code>, en druk dan op Tab. Let op: de melding is niet alleen
-  een kleurtje, hij wordt ook voorgelezen door een schermlezer.</p>
+  <p>Typ iets ongeldigs, bijvoorbeeld <code>rob@</code>, en druk dan op Tab. Let op: de melding is
+  niet alleen een kleurtje, hij wordt ook voorgelezen door een schermlezer.</p>
 
   <form id="form" novalidate>
     <div id="veld-email">
-      <label for="email">E-mailadres voor de herinnering</label>
+      <label for="email">E-mailadres</label>
       <input type="email" id="email" name="email" required
              aria-describedby="email-fout">
       <p class="fout" id="email-fout" role="alert"></p>
     </div>
 
-    <button type="submit">Taak toevoegen</button>
+    <button type="submit">Verstuur</button>
   </form>
 
   <div class="kader">
@@ -65,7 +64,7 @@
     // Nederlands en in onze eigen woorden, en blijft de controle toch die van de browser.
     function boodschap() {
       const v = veld.validity;
-      if (v.valueMissing) return 'Vul een e-mailadres in voor de herinnering.';
+      if (v.valueMissing) return 'Vul je e-mailadres in.';
       if (v.typeMismatch) return 'Dit is geen geldig e-mailadres. Controleer het apenstaartje en wat erachter staat.';
       if (v.tooShort) return 'Dit adres is te kort.';
       return veld.validationMessage;   // onbekend geval: toch iets zeggen

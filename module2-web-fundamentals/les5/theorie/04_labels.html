@@ -9,58 +9,47 @@
 <body>
   <h1>Vijf manieren om een veld te benoemen</h1>
 
-  <p>Vijf keer hetzelfde veld uit het takenformulier: de titel van de taak. Drie manieren zijn fout,
-  een vierde werkt maar is lastig op te maken, en de vijfde is de manier die je altijd gebruikt.
-  Klik op elk label en kijk of het bijbehorende veld focus krijgt. Zet daarna de tab
-  <strong>Accessibility</strong> in het Elements-paneel open: daar staat de naam van elk veld, en
-  dat is wat een schermlezer voorleest.</p>
+  <p>Vier daarvan zijn fout, en ze zien er allemaal bijna hetzelfde uit. Klik op elk label en kijk
+  of het bijbehorende veld focus krijgt.</p>
 
   <h2>1. Fout: alleen een placeholder</h2>
   <form>
-    <input type="text" placeholder="Titel van de taak" name="titel1">
+    <input type="text" placeholder="Naam" name="naam1">
   </form>
   <p>Het veld heeft geen naam. En zodra je begint te typen, is de aanwijzing weg.</p>
 
   <h2>2. Fout: een label dat niet gekoppeld is</h2>
   <form>
-    <label>Titel van de taak</label>
-    <input type="text" name="titel2">
+    <label>Naam</label>
+    <input type="text" name="naam2">
   </form>
   <p>De tekst staat ernaast, maar er is geen <code>for</code>-attribuut. Klikken op het woord doet
   niets, en een schermlezer leest "invoerveld" zonder naam.</p>
 
   <h2>3. Fout: het label staat los in de buurt</h2>
   <form>
-    <label for="titel3">Titel van de taak</label>
+    <label for="naam3">Naam</label>
     <div style="height: 24px;"></div>
-    <input type="text" id="titel4" name="titel3">
+    <input type="text" id="naam4" name="naam3">
   </form>
-  <p>De <code>for</code> verwijst naar <code>titel3</code>, maar het veld heeft
-  <code>id="titel4"</code>. Eén cijfer verschil, en het werkt niet meer.</p>
+  <p>De <code>for</code> verwijst naar <code>naam3</code>, maar het veld heeft <code>id="naam4"</code>.
+  Eén cijfer verschil, en het werkt niet meer.</p>
 
-  <h2>4. Bijna goed: een label om het veld heen, met een tweede tekst erbij</h2>
+  <h2>4. Fout: een label om het veld heen, met een tweede tekst erbij</h2>
   <form>
-    <label>Titel van de taak <input type="text" name="titel5"></label>
-    <label>Deadline <input type="date" name="deadline5"></label>
+    <label>Naam <input type="text" name="naam5"></label>
+    <label>E-mail <input type="email" name="email5"></label>
   </form>
   <p>Deze is technisch in orde: het label wikkelt het veld en is dus gekoppeld. Het is alleen
   lastig opmaken, en daarom zie je het zelden.</p>
 
   <h2>5. Goed: for en id die kloppen</h2>
   <form>
-    <label for="titel6">Titel van de taak</label>
-    <input type="text" id="titel6" name="titel6" required autocomplete="off"
-           aria-describedby="titel6-hint titel6-fout">
-    <p id="titel6-hint">Kort en duidelijk, bijvoorbeeld "Factuur versturen".</p>
-    <p id="titel6-fout" role="alert"></p>
+    <label for="naam6">Naam</label>
+    <input type="text" id="naam6" name="naam6" autocomplete="name">
   </form>
-  <p>Klik op het woord "Titel van de taak" en het veld krijgt focus. Een schermlezer zegt
-  "Titel van de taak, invoerveld, verplicht". Dit is wat je altijd doet.</p>
-  <p>Twee attributen doen hier nog werk. <code>autocomplete</code> vertelt de browser wat het veld
-  is: <code>off</code> als hij niets moet voorstellen, <code>name</code> of <code>email</code> als
-  hij dat wel mag. En <code>aria-describedby</code> mag naar <strong>meerdere</strong> id's wijzen,
-  gescheiden door een spatie: eerst de uitleg, dan de foutmelding. Dat is het patroon van het
-  startbestand, en het werkt voor de rest van de avond zo.</p>
+  <p>Klik op het woord "Naam" en het veld krijgt focus. Een schermlezer zegt "Naam, invoerveld".
+  Dit is wat je altijd doet.</p>
 
   <div class="kader">
     <p><strong>De gewoonte:</strong> elk veld heeft een <code>id</code>, en elk label heeft een

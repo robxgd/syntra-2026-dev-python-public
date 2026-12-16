@@ -7,34 +7,34 @@
   <link rel="stylesheet" href="basis.css">
 </head>
 <body>
-  <h1>Een taak toevoegen</h1>
+  <h1>Inschrijven voor de nieuwsbrief</h1>
 
   <p>Drie velden in plaats van vijf, met labels, met types, en met één verplicht veld.</p>
 
   <form>
-    <label for="titel">Titel van de taak</label>
-    <input type="text" id="titel" name="titel" required autocomplete="off"
-           aria-describedby="titel-uitleg">
-    <p id="titel-uitleg">Kort en duidelijk, bijvoorbeeld "Factuur versturen".</p>
+    <label for="naam">Naam</label>
+    <input type="text" id="naam" name="naam" autocomplete="name">
 
-    <label for="deadline">Deadline</label>
-    <input type="date" id="deadline" name="deadline">
+    <label for="email">E-mailadres</label>
+    <input type="email" id="email" name="email" required autocomplete="email"
+           aria-describedby="email-uitleg">
+    <p id="email-uitleg">We sturen je één mail per maand. Je kan je altijd uitschrijven.</p>
 
-    <label for="prioriteit">Prioriteit</label>
-    <select id="prioriteit" name="prioriteit">
-      <option value="normaal">Normaal</option>
-      <option value="hoog">Hoog</option>
-      <option value="laag">Laag</option>
+    <label for="taal">In welke taal wil je de mail?</label>
+    <select id="taal" name="taal">
+      <option value="nl">Nederlands</option>
+      <option value="fr">Frans</option>
+      <option value="en">Engels</option>
     </select>
 
-    <button type="submit">Taak toevoegen</button>
+    <button type="submit">Schrijf me in voor de nieuwsbrief</button>
   </form>
 
   <div class="kader">
-    <p><strong>Waarom dit beter is:</strong> elk veld heeft een label dat blijft staan, de
-    deadline heeft het juiste type zodat de browser zelf controleert en een datumkiezer toont, en
-    de knop zegt wat er gebeurt. En er is geen categorie, geen notitie en geen duur: die heb je
-    niet nodig om één taak in een lijst te zetten.</p>
+    <p><strong>Waarom dit beter is:</strong> elk veld heeft een label dat blijft staan, het
+    e-mailveld heeft het juiste type zodat de browser zelf controleert, en de knop zegt wat er
+    gebeurt. En er is geen telefoonnummer, geen geboortedatum en geen land: die heb je niet nodig
+    om een mail te sturen.</p>
   </div>
 </body>
 </html>
