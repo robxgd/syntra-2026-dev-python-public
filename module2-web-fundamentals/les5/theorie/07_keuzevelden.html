@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keuzes en groepen</title>
+  <link rel="stylesheet" href="basis.css">
+  <style>
+    .keuze { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .keuze label { margin: 0; font-weight: 400; }
+    .keuze input { width: auto; margin: 0; }
+    fieldset { border: 1px solid #ccc; border-radius: 3px; padding: 12px 16px; margin-top: 16px; }
+    legend { font-weight: 600; padding: 0 6px; }
+  </style>
+</head>
+<body>
+  <h1>De velden van het taakformulier</h1>
+
+  <p>Vier dingen die je in het formulier niet met een gewoon tekstveld oplost. Zet de tab
+  <strong>Accessibility</strong> in het Elements-paneel open voor je begint: daar staat van elk veld
+  hoe het heet, en dat is precies wat een schermlezer voorleest.</p>
+
+  <h2>1. Een keuzelijst met een lege eerste optie</h2>
+  <form>
+    <label for="categorie">Categorie</label>
+    <select id="categorie" name="categorie">
+      <option value="">Kies een categorie</option>
+      <option value="werk">Werk</option>
+      <option value="prive">Privé</option>
+      <option value="studies">Studies</option>
+    </select>
+  </form>
+  <p>De eerste <code>option</code> heeft <code>value=""</code>. Daardoor staat de keuzelijst
+  bovenaan op "Kies een categorie" in plaats van op de eerste echte waarde, en kan je in je
+  controle zien dat er nog niets gekozen is.</p>
+
+  <h2>2. Vrije tekst over meerdere regels: de textarea</h2>
+  <form>
+    <label for="notities">Notities</label>
+    <textarea id="notities" name="notities" rows="3"></textarea>
+  </form>
+  <p>Een <code>textarea</code> heeft een sluitende tag en geen <code>value</code>: de tekst die er
+  staat, staat tussen de tags. Met <code>rows</code> zeg je hoeveel regels hoog hij begint.</p>
+
+  <h2>3. Een ja of een nee: de checkbox</h2>
+  <form>
+    <div class="keuze">
+      <input type="checkbox" id="herhalen" name="herhalen" value="ja">
+      <label for="herhalen">Wekelijks herhalen</label>
+    </div>
+  </form>
+  <p>Ook hier werkt <code>for</code> en <code>id</code>. Het label staat naast het vakje in plaats
+  van erboven, en daar is de klasse <code>keuze</code> voor. Zonder label is het vakje voor een
+  schermlezer een leeg vakje.</p>
+
+  <h2>4. Eén van drie: de radio's</h2>
+  <p>Twee versies van dezelfde vraag. Vergelijk de namen in de Accessibility-tab.</p>
+
+  <h3>Zonder fieldset</h3>
+  <form>
+    <div class="keuze">
+      <input type="radio" id="z-laag" name="prioriteit-z" value="laag">
+      <label for="z-laag">Laag</label>
+    </div>
+    <div class="keuze">
+      <input type="radio" id="z-normaal" name="prioriteit-z" value="normaal">
+      <label for="z-normaal">Normaal</label>
+    </div>
+    <div class="keuze">
+      <input type="radio" id="z-hoog" name="prioriteit-z" value="hoog">
+      <label for="z-hoog">Hoog</label>
+    </div>
+  </form>
+
+  <h3>Met fieldset en legend</h3>
+  <form>
+    <fieldset>
+      <legend>Prioriteit</legend>
+      <div class="keuze">
+        <input type="radio" id="m-laag" name="prioriteit-m" value="laag" required>
+        <label for="m-laag">Laag</label>
+      </div>
+      <div class="keuze">
+        <input type="radio" id="m-normaal" name="prioriteit-m" value="normaal">
+        <label for="m-normaal">Normaal</label>
+      </div>
+      <div class="keuze">
+        <input type="radio" id="m-hoog" name="prioriteit-m" value="hoog">
+        <label for="m-hoog">Hoog</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="kader">
+    <p><strong>De regels voor een groep radio's:</strong> dezelfde <code>name</code> (daardoor
+    kunnen er niet twee aan staan), een eigen <code>id</code> per radio met een eigen
+    <code>label</code>, en <code>required</code> op één van de groep. En de groep zelf krijgt een
+    naam met <code>fieldset</code> en <code>legend</code>.</p>
+    <p>Zonder <code>legend</code> leest een schermlezer "Hoog, keuzerondje". Met <code>legend</code>
+    leest hij "Prioriteit, Hoog, keuzerondje". Dat verschil is de hele reden dat
+    <code>fieldset</code> bestaat.</p>
+  </div>
+</body>
+</html>

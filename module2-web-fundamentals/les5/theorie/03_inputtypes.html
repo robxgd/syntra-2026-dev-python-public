@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inputtypes</title>
+  <link rel="stylesheet" href="basis.css">
+</head>
+<body>
+  <h1>Wat het type voor je doet</h1>
+
+  <p>Zes velden uit een takenlijst, elk met het type dat erbij past. Vul elk veld bewust fout in en
+  druk op de knop. Elk type heeft zijn eigen controle, en zijn eigen toetsenbord op een telefoon.</p>
+
+  <form>
+    <label for="t-email">E-mailadres voor de herinnering (<code>type="email"</code>)</label>
+    <input type="email" id="t-email" name="email">
+    <p>Moet een apenstaartje bevatten. <code>rob@</code> wordt geweigerd.</p>
+
+    <label for="t-url">Link naar de bijlage (<code>type="url"</code>)</label>
+    <input type="url" id="t-url" name="bijlage">
+    <p>Moet met een schema beginnen, dus <code>https://</code> ervoor.</p>
+
+    <label for="t-num">Duur in minuten (<code>type="number"</code> met min en max)</label>
+    <input type="number" id="t-num" name="duur" min="5" max="480" step="5">
+    <p>Weigert 0 en 600, en weigert ook tekst.</p>
+
+    <label for="t-datum">Deadline (<code>type="date"</code>)</label>
+    <input type="date" id="t-datum" name="deadline">
+    <p>Geeft een datumkiezer, en levert altijd het formaat jjjj-mm-dd op.</p>
+
+    <label for="t-tel">Telefoonnummer voor een belherinnering (<code>type="tel"</code>)</label>
+    <input type="tel" id="t-tel" name="telefoon" pattern="[0-9 ]{9,}">
+    <p>Geeft een cijfertoetsenbord op een telefoon. Het <code>pattern</code> doet de controle.</p>
+
+    <label for="t-wacht">Wachtwoord van je account (<code>type="password"</code>)</label>
+    <input type="password" id="t-wacht" name="wachtwoord" minlength="8">
+    <p>Toont bolletjes, en eist minstens acht tekens.</p>
+
+    <button type="submit">Taak toevoegen</button>
+  </form>
+
+  <div class="kader">
+    <p><strong>Belangrijk:</strong> dit is client-side validatie. De gebruiker kan het uitzetten,
+    en het is geen beveiliging. Het is een hulp voor wie het goed bedoelt, en de server moet
+    altijd opnieuw controleren.</p>
+  </div>
+</body>
+</html>

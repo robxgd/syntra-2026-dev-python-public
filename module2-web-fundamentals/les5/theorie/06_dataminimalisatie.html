@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataminimalisatie</title>
+  <link rel="stylesheet" href="basis.css">
+</head>
+<body>
+  <h1>Een taak toevoegen, op twee manieren</h1>
+
+  <p>Beide formulieren doen hetzelfde: ze zetten één taak in je lijst. Kijk naar wat elk formulier
+  vraagt, en vraag je af wat écht nodig is.</p>
+
+  <h2>Versie 1: eerst je profiel afmaken</h2>
+  <form>
+    <label for="v1-voornaam">Voornaam</label><input type="text" id="v1-voornaam" name="voornaam">
+    <label for="v1-achternaam">Achternaam</label><input type="text" id="v1-achternaam" name="achternaam">
+    <label for="v1-mail">E-mailadres</label><input type="email" id="v1-mail" name="mail">
+    <label for="v1-tel">Telefoonnummer</label><input type="tel" id="v1-tel" name="tel">
+    <label for="v1-adres">Straat en nummer</label><input type="text" id="v1-adres" name="adres">
+    <label for="v1-post">Postcode en gemeente</label><input type="text" id="v1-post" name="post">
+    <label for="v1-geb">Geboortedatum</label><input type="date" id="v1-geb" name="geboorte">
+    <label for="v1-werk">Naam van je werkgever</label><input type="text" id="v1-werk" name="werkgever">
+    <label for="v1-druk">Hoe druk heb je het?</label>
+    <select id="v1-druk" name="drukte">
+      <option>Kies een optie</option>
+      <option>Rustig</option>
+      <option>Normaal</option>
+      <option>Druk</option>
+    </select>
+    <label for="v1-titel">Titel van de taak</label><input type="text" id="v1-titel" name="titel1">
+    <button type="button">Taak toevoegen</button>
+  </form>
+
+  <h2>Versie 2: enkel de taak</h2>
+  <form>
+    <p>Je bent al ingelogd, dus de app weet wie je bent.</p>
+    <label for="v2-titel">Wat moet er gebeuren?</label>
+    <input type="text" id="v2-titel" name="titel2">
+    <label for="v2-deadline">Wanneer moet het klaar zijn?</label>
+    <input type="date" id="v2-deadline" name="deadline2">
+    <button type="button">Taak toevoegen</button>
+  </form>
+
+  <div class="kader">
+    <p><strong>De vraag die je altijd stelt:</strong> heb ik dit nodig om de taak te doen, of
+    verzamel ik het omdat het ooit handig kan zijn?</p>
+    <p>Versie 1 vraagt tien gegevens om één taak in een lijst te zetten. Voor een takenlijst heb
+    je je postcode, je geboortedatum en de naam van je werkgever niet nodig, en de app vraagt ze
+    ook niet voor iets anders dat hij daarna doet. Elk gegeven dat je vraagt en niet gebruikt, is
+    een gegeven dat kan lekken.</p>
+  </div>
+
+  <p>De GDPR-regel heet <strong>dataminimalisatie</strong>: vraag enkel wat noodzakelijk is voor
+  het doel dat je vooraf bepaald hebt. Op het examen wordt hierop gequoteerd, en één vraag
+  volstaat: <em>waarom heb je dit gevraagd, en wat gebeurt ermee?</em></p>
+
+  <p>De extreme versie bestaat ook: een huisartsenpraktijk die je rijksregisternummer vraagt om
+  een afspraak te maken. Dat nummer is een bijzondere categorie persoonsgegeven, en de praktijk
+  heeft het al in je patiëntendossier. Wie zoiets vraagt, moet er een antwoord op hebben.</p>
+</body>
+</html>

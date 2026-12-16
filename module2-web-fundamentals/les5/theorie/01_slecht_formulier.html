@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slecht formulier</title>
+  <link rel="stylesheet" href="basis.css">
+</head>
+<body>
+  <h1>Een taak toevoegen</h1>
+
+  <p>Dit formulier werkt. Het is alleen onbruikbaar. Klik in het eerste veld en probeer het in te
+  vullen met alleen een toetsenbord.</p>
+
+  <form>
+    <!-- Geen label. Wie het veld niet ziet, weet niet wat er gevraagd wordt. -->
+    <input type="text" placeholder="Titel van de taak" name="titel">
+
+    <!-- Placeholder in plaats van label: verdwijnt zodra je begint te typen -->
+    <input type="text" placeholder="Deadline" name="deadline">
+
+    <!-- Geen type, en de verkeerde velden verplicht: de browser eist een prioriteit en laat een
+         lege titel door -->
+    <input type="text" placeholder="Prioriteit" name="prioriteit" required>
+
+    <!-- Een invoerveld waar een keuzelijst hoort -->
+    <input type="text" placeholder="Categorie" name="categorie">
+
+    <input type="text" placeholder="Notities" name="notities">
+
+    <button>Verstuur</button>
+  </form>
+
+  <div class="kader">
+    <p><strong>Wat er mis is:</strong> geen enkel label, geen enkel type, het verkeerde veld
+    verplicht, een invoerveld waar een keuzelijst hoort, en een placeholder die doet alsof hij een
+    label is. De knop zegt "Verstuur" in plaats van wat er verstuurd wordt.</p>
+  </div>
+</body>
+</html>
